@@ -6,8 +6,20 @@ const createPost = async (req: Request, res: Response) => {
         const result = await postService.createPost(req.body);
         res.status(201).json(result);
     } catch (error) {
-        res.status(500).json({ 
+        res.status(500).json({
             error: "Failed to create post",
+            details: error
+        });
+    }
+}
+
+const getAllPosts = async (req: Request, res: Response) => {
+    try {
+        const result = await postService.getAllPosts();
+        res.status(200).json(result);
+    } catch (error) {
+        res.status(500).json({
+            error: "Failed to get all posts",
             details: error
         });
     }
@@ -15,5 +27,6 @@ const createPost = async (req: Request, res: Response) => {
 
 
 export const postController = {
-    createPost
+    createPost,
+    getAllPosts
 };
